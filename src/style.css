@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0a0a0f;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.7);
+}
+
+/* lil-gui custom styles */
+.lil-gui {
+  --background-color: rgba(10, 10, 15, 0.9) !important;
+  --widget-color: rgba(139, 92, 246, 0.3) !important;
+  --focus-color: rgba(139, 92, 246, 0.8) !important;
+  --hover-color: rgba(139, 92, 246, 0.5) !important;
+  --font-family: 'JetBrains Mono', monospace !important;
+  --font-size: 11px !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+  
+  .glass-button {
+    @apply px-4 py-2 bg-white/10 hover:bg-white/20 backdrop-blur-md 
+           border border-white/20 rounded-xl transition-all duration-300
+           text-white/90 font-medium text-sm;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 
+           bg-clip-text text-transparent;
+  }
+}
